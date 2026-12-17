@@ -18,9 +18,6 @@ jobs:
           extensions: mbstring, intl, bcmath, soap, gd, xsl, zip, sockets
           coverage: none
 
-      - name: Use the core from GitHub until it is on Packagist
-        run: composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
-
       - name: Install dependencies
         run: composer update --prefer-dist --no-interaction --no-progress
 
@@ -50,9 +47,6 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: mbstring, intl, bcmath, soap, gd, xsl, zip, sockets
           coverage: none
-
-      - name: Use the core from GitHub until it is on Packagist
-        run: composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
 
       - name: Install dependencies
         run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress
@@ -144,8 +138,6 @@ jobs:
           composer config --no-interaction allow-plugins true
           # Old Mage-OS releases pin libraries that have advisories since. Install them anyway.
           composer config --no-interaction audit.block-insecure false
-          # The shared core is not on Packagist yet: take it from GitHub.
-          composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
           composer config repositories.ruvelo-module '{"type":"path","url":"../module","options":{"symlink":false}}'
           composer require ruvelo/security-advisories:^1.1 ruvelo/magento2-security-alerts:@dev --no-update --no-interaction
           composer install --prefer-dist --no-interaction --no-progress

@@ -103,7 +103,7 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-The module runs on [`ruvelo/security-advisories`](https://github.com/Ruvelo/security-advisories), the core shared by Ruvelo's security alerts. Until that is on Packagist, tell Composer where to find it first: `composer config repositories.ruvelo-core vcs https://github.com/Ruvelo/security-advisories`.
+The module runs on [`ruvelo/security-advisories`](https://github.com/Ruvelo/security-advisories), the core shared by Ruvelo's security alerts.
 
 `setup:upgrade` creates one table, `ruvelo_security_alerts_finding`, through declarative schema (an upgrade from 1.0 adds two nullable columns, and recognises every finding it already knows, so nothing is emailed again). Then run the first check:
 

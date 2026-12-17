@@ -12,11 +12,8 @@ Thanks for helping! Bug reports, false positives, docs fixes and features are al
 
 You need PHP 8.2+ and Composer. You do not need a Magento install or a database: the Magento classes come from the public [Mage-OS Composer mirror](https://repo.mage-os.org/) as dev dependencies, and the tests mock everything else.
 
-The module requires `ruvelo/security-advisories`, which is not on Packagist yet, so point Composer at GitHub first (this is not committed into `composer.json`; CI does the same):
-
 ```bash
 git clone https://github.com/<you>/magento2-security-alerts && cd magento2-security-alerts
-composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
 composer install
 composer check
 ```
