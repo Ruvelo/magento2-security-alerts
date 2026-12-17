@@ -10,16 +10,13 @@ jobs:
     name: Coding standard and static analysis
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: mbstring, intl, bcmath, soap, gd, xsl, zip, sockets
           coverage: none
-
-      - name: Use the core from GitHub until it is on Packagist
-        run: composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
 
       - name: Install dependencies
         run: composer update --prefer-dist --no-interaction --no-progress
@@ -43,16 +40,13 @@ jobs:
         stability: [prefer-stable, prefer-lowest]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: mbstring, intl, bcmath, soap, gd, xsl, zip, sockets
           coverage: none
-
-      - name: Use the core from GitHub until it is on Packagist
-        run: composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
 
       - name: Install dependencies
         run: composer update --${{ matrix.stability }} --prefer-dist --no-interaction --no-progress
@@ -110,7 +104,7 @@ jobs:
 
     steps:
       - name: Check out the module
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: module
 
@@ -126,7 +120,7 @@ jobs:
         id: composer-cache
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: composer-mageos-${{ matrix.php }}-${{ matrix.mageos }}-${{ hashFiles('module/composer.json') }}
@@ -144,8 +138,6 @@ jobs:
           composer config --no-interaction allow-plugins true
           # Old Mage-OS releases pin libraries that have advisories since. Install them anyway.
           composer config --no-interaction audit.block-insecure false
-          # The shared core is not on Packagist yet: take it from GitHub.
-          composer config repositories.core vcs https://github.com/Ruvelo/security-advisories
           composer config repositories.ruvelo-module '{"type":"path","url":"../module","options":{"symlink":false}}'
           composer require ruvelo/security-advisories:^1.1 ruvelo/magento2-security-alerts:@dev --no-update --no-interaction
           composer install --prefer-dist --no-interaction --no-progress

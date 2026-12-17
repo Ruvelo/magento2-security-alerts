@@ -1,10 +1,18 @@
 version: 2
+registries:
+  # The Magento packages come from the Mage-OS mirror (see composer.json).
+  # Dependabot only reaches registries declared here, credentials or not.
+  mage-os:
+    type: composer-repository
+    url: https://repo.mage-os.org/
 updates:
   - package-ecosystem: composer
     directory: /
+    registries:
+      - mage-os
     schedule:
       interval: weekly
-    versioning-strategy: increase-if-necessary
+    versioning-strategy: widen
   - package-ecosystem: github-actions
     directory: /
     schedule:
